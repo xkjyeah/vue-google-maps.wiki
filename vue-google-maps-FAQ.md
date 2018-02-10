@@ -41,7 +41,7 @@ methods: {
 ```
 
 ### `$mapObject` is not defined
-Symptom: If you are trying to do something like this:
+**Symptom:** If you are trying to do something like this:
 ```js
 mounted () {
   this.$refs.mymap.$mapObject.panTo(ORIGIN)
@@ -49,7 +49,7 @@ mounted () {
 ```
 and get an error.
 
-Why this happens: It's because it still takes time for the library still needs to wait for `loaded`, and
+**Why this happens:** It's because it still takes time for the library still needs to wait for `loaded`, and
 then it needs another cycle of the event loop before it can say, `this.$mapObject = new google.maps.Map()`.
 
 Therefore, do this:
@@ -61,3 +61,16 @@ mounted () {
 }
 ```
 Reference: https://github.com/xkjyeah/vue-google-maps/issues/294
+
+### The `InfoWindow` is not opening when I click the marker!
+**Symptoms:** You have something like this: `<GmapMarker><GmapInfoWindow /></GmapMarker>`, but clicking the marker does not open the info window!
+
+**Why this happens (TL;DR):** whether an `InfoWindow` is open is controlled by its `opened` prop. Therefore write:
+```vue
+<GmapMarker @click="infoWindowShown = true">
+  <GmapInfoWindow :opened="infoWindowShown" @closeclick="infoWindowShown = false">
+</GmapMarker>
+```
+
+**Why so complicated?** The `InfoWindow` is a separate component from `Marker`. Therefore `Marker` [_should not_ be modifying the internal state of `InfoWindow`](https://vuejs.org/v2/guide/components.html#Non-Parent-Child-Communication).
+To put this more concretely, you can close the `InfoWindow` by setting `:opened="false"`, but the `InfoWindow` can also itself (if you click on the X). The only way to ensure that both parent and child can see a consistent state of the info window, is to define a variable like `infoWindowShown` in the parent.
