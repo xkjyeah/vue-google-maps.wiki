@@ -2,7 +2,10 @@
 
 ### Where is my `google`?
 
-Symptoms: `"ReferenceError: google is not defined"`
+Symptoms:
+- `"ReferenceError: google is not defined"`
+- How do I use Google Places service?
+- How do I use Google Directions service?
 
 Why this happens: The Google Maps API library is loaded asynchronously by `vue-google-maps`.
 Hence it is not immediately available even when the page is loaded.
