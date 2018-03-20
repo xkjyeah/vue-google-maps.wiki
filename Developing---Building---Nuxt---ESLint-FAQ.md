@@ -8,7 +8,7 @@ for a library.
 
 For users of Nuxt.js or the default Vue CLI templates, this is a problem because Nuxt.js  has an implicit configuration that turns off transpilation for files under `node_modules`. Internally, Nuxt.js also disables transpilation for files loaded as libraries (e.g. `require('vue2-google-maps')` instead of `require('~/node_modules/vue2-google-maps/src/main.js')`).
 
-**Solution:**
+**Solution:** (`~` is an alias for the project root)
 ```js
 import * as VueGoogleMaps from '~/node_modules/vue2-google-maps/src/main'
 ```
