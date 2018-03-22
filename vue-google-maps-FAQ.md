@@ -55,7 +55,7 @@ then it needs another cycle of the event loop before it can say, `this.$mapObjec
 Therefore, do this:
 ```js
 mounted () {
-  this.$refs.mymap.$mapPromise.then(() => {
+  this.$refs.mymap.$mapCreated.then(() => {
     this.$refs.mymap.$mapObject.panTo(ORIGIN)
   })
 }
