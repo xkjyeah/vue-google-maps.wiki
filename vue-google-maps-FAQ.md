@@ -1,5 +1,18 @@
 # Frequently asked questions
 
+### I / Another package is already loading Google Maps! How do I use that instance of Google Maps instead?
+
+To use a pre-loaded Google Maps API, pass `false` to the `load` option:
+```js
+Vue.use(VueGoogleMaps, {load: false})
+```
+
+When Google Maps has been loaded, run the following:
+```js
+window.vueGoogleMapsInit(google)
+```
+
+
 ### Where is my `google`?
 
 Symptoms:
