@@ -26,12 +26,8 @@ Fortunately, `vue-google-maps` provides you a Promise that is resolved when `goo
 
 Solution:
 ```js
-import {loaded} from 'vue2-google-maps'
-
-loaded.then(() => { var bounds = new google.maps.LatLngBounds() /* etc */ })
+this.$gmapApiPromiseLazy().then(() => { var bounds = new google.maps.LatLngBounds() /* etc */ })
 ```
-
-Reference: https://github.com/xkjyeah/vue-google-maps/issues/216
 
 ### How do I talk to my map?
 
